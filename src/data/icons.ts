@@ -2,7 +2,7 @@ export type Position = 'GK' | 'CB' | 'LB' | 'RB' | 'CDM' | 'CM' | 'CAM' | 'LW' |
 
 export type IconPlayer = { id: string; name: string; rating: number; position: Position; nation: string; nationCode: string; secondary?: Position[] };
 
-export const ICONS_BY_POSITION = {
+export const ICONS_BY_POSITION: Record<Exclude<Position, 'CM'>, IconPlayer[]> = {
   GK: [
     {"id":"yashin","name":"Yashin","rating":92,"position":"GK","nation":"Russia","nationCode":"RU","secondary":[]},
     {"id":"casillas","name":"Casillas","rating":90,"position":"GK","nation":"Spain","nationCode":"ES","secondary":[]},
@@ -27,6 +27,13 @@ export const ICONS_BY_POSITION = {
     {"id":"stam","name":"Stam","rating":87,"position":"CB","nation":"Netherlands","nationCode":"NL","secondary":[]},
     {"id":"lucio","name":"Lúcio","rating":88,"position":"CB","nation":"Brazil","nationCode":"BR","secondary":[]},
     {"id":"vidic","name":"Vidić","rating":87,"position":"CB","nation":"Serbia","nationCode":"RS","secondary":[]},
+    {"id":"king","name":"Ledley King","rating":85,"position":"CB","nation":"England","nationCode":"GB","secondary":[]},
+    {"id":"kohler","name":"Jürgen Kohler","rating":86,"position":"CB","nation":"Germany","nationCode":"DE","secondary":[]},
+    {"id":"kompany","name":"Vincent Kompany","rating":87,"position":"CB","nation":"Belgium","nationCode":"BE","secondary":["CDM"]},
+    {"id":"pepe","name":"Pepe","rating":89,"position":"CB","nation":"Portugal","nationCode":"PT","secondary":[]},
+    {"id":"varane","name":"Raphaël Varane","rating":88,"position":"CB","nation":"France","nationCode":"FR","secondary":[]},
+    {"id":"carragher","name":"Jamie Carragher","rating":84,"position":"CB","nation":"England","nationCode":"GB","secondary":["LB","RB"]},
+    {"id":"chiellini","name":"Giorgio Chiellini","rating":88,"position":"CB","nation":"Italy","nationCode":"IT","secondary":[]},
   ],
   LB: [
     {"id":"roberto-carlos","name":"Roberto Carlos","rating":90,"position":"LB","nation":"Brazil","nationCode":"BR"},
@@ -36,6 +43,9 @@ export const ICONS_BY_POSITION = {
     {"id":"zambrotta","name":"Zambrotta","rating":86,"position":"LB","nation":"Italy","nationCode":"IT","secondary":[]},
     {"id":"capdevila","name":"Capdevila","rating":86,"position":"LB","nation":"Spain","nationCode":"ES","secondary":[]},
     {"id":"lizarazu","name":"Lizarazu","rating":84,"position":"LB","nation":"France","nationCode":"FR","secondary":[]},
+    {"id":"riise","name":"John Arne Riise","rating":84,"position":"LB","nation":"Norway","nationCode":"NO","secondary":[]},
+    {"id":"beasley","name":"DaMarcus Beasley","rating":84,"position":"LB","nation":"United States","nationCode":"US","secondary":["LW"]},
+    {"id":"roberto","name":"Zé Roberto","rating":85,"position":"LB","nation":"Brazil","nationCode":"BR","secondary":["LW"]},
   ],
   RB: [
     {"id":"puyol","name":"Carles Puyol","rating":89,"position":"RB","nation":"Spain","nationCode":"ES","secondary":[]},
@@ -45,6 +55,7 @@ export const ICONS_BY_POSITION = {
     {"id":"thuram","name":"Thuram","rating":88,"position":"RB","nation":"France","nationCode":"FR","secondary":[]},
     {"id":"alberto","name":"Carlos Alberto","rating":90,"position":"RB","nation":"Brazil","nationCode":"BR","secondary":[]},
     {"id":"maicon","name":"Maicon","rating":88,"position":"RB","nation":"Brazil","nationCode":"BR","secondary":[]},
+    {"id":"salgado","name":"Míchel Salgado","rating":86,"position":"RB","nation":"Spain","nationCode":"ES","secondary":[]},
   ],
   CDM: [
     {"id":"lothar","name":"Lothar Matthäus","rating":90,"position":"CDM","nation":"Germany","nationCode":"DE","secondary":[]},
@@ -54,6 +65,17 @@ export const ICONS_BY_POSITION = {
     {"id":"rijkaard","name":"Rijkaard","rating":87,"position":"CDM","nation":"Netherlands","nationCode":"NL","secondary":[]},
     {"id":"schweinsteiger","name":"Schweinsteiger","rating":88,"position":"CDM","nation":"Germany","nationCode":"DE","secondary":[]},
     {"id":"kroos","name":"Kroos","rating":90,"position":"CDM","nation":"Germany","nationCode":"DE","secondary":[]},
+    {"id":"dunga","name":"Dunga","rating":88,"position":"CDM","nation":"Brazil","nationCode":"BR","secondary":[]},
+    {"id":"essien","name":"Michaël Essien","rating":87,"position":"CDM","nation":"Ghana","nationCode":"GH","secondary":[]},
+    {"id":"gerrard","name":"Steven Gerrard","rating":88,"position":"CDM","nation":"England","nationCode":"GB","secondary":[]},
+    {"id":"keane","name":"Roy Keane","rating":87,"position":"CDM","nation":"Ireland","nationCode":"IE","secondary":[]},
+    {"id":"marchisio","name":"Claudio Marchisio","rating":84,"position":"CDM","nation":"Italy","nationCode":"IT","secondary":[]},
+    {"id":"matuidi","name":"Blaise Matuidi","rating":84,"position":"CDM","nation":"France","nationCode":"FR","secondary":[]},
+    {"id":"ramires","name":"Ramires","rating":84,"position":"CDM","nation":"Brazil","nationCode":"BR","secondary":[]},
+    {"id":"scholes","name":"Paul Scholes","rating":88,"position":"CDM","nation":"England","nationCode":"GB","secondary":[]},
+    {"id":"silva","name":"Gilberto Silva","rating":85,"position":"CDM","nation":"Brazil","nationCode":"BR","secondary":[]},
+    {"id":"toure","name":"Yaya Touré","rating":88,"position":"CDM","nation":"Ivory Coast","nationCode":"CI","secondary":[]},
+    {"id":"cambiasso","name":"Esteban Cambiasso","rating":84,"position":"CDM","nation":"Argentina","nationCode":"AR","secondary":[]},
   ],
   CAM: [
     {"id":"pirlo","name":"Pirlo","rating":90,"position":"CAM","nation":"Italy","nationCode":"IT","secondary":[]},
@@ -67,6 +89,14 @@ export const ICONS_BY_POSITION = {
     {"id":"socrates","name":"Sócrates","rating":88,"position":"CAM","nation":"Brazil","nationCode":"BR","secondary":[]},
     {"id":"xavi","name":"Xavi","rating":91,"position":"CAM","nation":"Spain","nationCode":"ES","secondary":[]},
     {"id":"charlton","name":"Bobby Charlton","rating":92,"position":"CAM","nation":"England","nationCode":"GB","secondary":[]},
+    {"id":"donovan","name":"Landon Donovan","rating":86,"position":"CAM","nation":"United States","nationCode":"US","secondary":["LW","RW"]},
+    {"id":"francescoli","name":"Enzo Francescoli","rating":85,"position":"CAM","nation":"Uruguay","nationCode":"UY","secondary":[]},
+    {"id":"piero","name":"Alessandro Del Piero","rating":90,"position":"CAM","nation":"Italy","nationCode":"IT","secondary":["ST"]},
+    {"id":"riquelme","name":"Riquelme","rating":87,"position":"CAM","nation":"Argentina","nationCode":"AR","secondary":[]},
+    {"id":"veron","name":"Juan Sebastián Verón","rating":82,"position":"CAM","nation":"Argentina","nationCode":"AR","secondary":[]},
+    {"id":"zola","name":"Gianfranco Zola","rating":84,"position":"CAM","nation":"Italy","nationCode":"IT","secondary":[]},
+    {"id":"baggio","name":"Roberto Baggio","rating":89,"position":"CAM","nation":"Italy","nationCode":"IT","secondary":["ST"]},
+    {"id":"bergkamp","name":"Dennis Bergkamp","rating":89,"position":"CAM","nation":"Netherlands","nationCode":"NL","secondary":[]},
   ],
   LW: [
     {"id":"rivaldo","name":"Rivaldo","rating":90,"position":"LW","nation":"Brazil","nationCode":"BR","secondary":[]},
@@ -80,6 +110,14 @@ export const ICONS_BY_POSITION = {
     {"id":"abedi-pele","name":"Abedi Pelé","rating":89,"position":"LW","nation":"Ghana","nationCode":"GH","secondary":["CAM"]},
     {"id":"futre","name":"Paulo Futre","rating":87,"position":"LW","nation":"Portugal","nationCode":"PT","secondary":["RW"]},
     {"id":"nedved","name":"Nedvěd","rating":88,"position":"LW","nation":"Czech Republic","nationCode":"CZ","secondary":[]},
+    {"id":"dinatale","name":"Antonio Di Natale","rating":88,"position":"LW","nation":"Italy","nationCode":"IT","secondary":[]},
+    {"id":"forlan","name":"Diego Forlán","rating":86,"position":"LW","nation":"Uruguay","nationCode":"UY","secondary":[]},
+    {"id":"hazard","name":"Eden Hazard","rating":86,"position":"LW","nation":"Belgium","nationCode":"BE","secondary":["CAM"]},
+    {"id":"mandzukic","name":"Mario Mandžukić","rating":86,"position":"LW","nation":"Croatia","nationCode":"HR","secondary":["ST"]},
+    {"id":"pires","name":"Robert Pirès","rating":88,"position":"LW","nation":"France","nationCode":"FR","secondary":["CAM","RW"]},
+    {"id":"quaresma","name":"Quaresma","rating":86,"position":"LW","nation":"Portugal","nationCode":"PT","secondary":["CAM","RW"]},
+    {"id":"rummenigge","name":"Karl-Heinz Rummenigge","rating":89,"position":"LW","nation":"Germany","nationCode":"DE","secondary":["ST"]},
+    {"id":"sung","name":"Park Ji Sung","rating":83,"position":"LW","nation":"Korea Republic","nationCode":"KR","secondary":["RW"]},
   ],
   RW: [
     {"id":"figo","name":"Figo","rating":92,"position":"RW","nation":"Portugal","nationCode":"PT","secondary":[]},
@@ -90,6 +128,12 @@ export const ICONS_BY_POSITION = {
     {"id":"cha","name":"Cha Bum-kun","rating":88,"position":"RW","nation":"Korea","nationCode":"KR","secondary":[]},
     {"id":"owairan","name":"Al Owairan","rating":86,"position":"RW","nation":"Saudi Arabia","nationCode":"SA","secondary":[]},
     {"id":"okocha","name":"Okocha","rating":88,"position":"RW","nation":"Nigeria","nationCode":"NG","secondary":["CAM"]},
+    {"id":"giuly","name":"Ludovic Giuly","rating":84,"position":"RW","nation":"France","nationCode":"FR","secondary":[]},
+    {"id":"hoeneb","name":"Uli Hoeneß","rating":85,"position":"RW","nation":"Germany","nationCode":"DE","secondary":["CAM","LW"]},
+    {"id":"ljungberg","name":"Freddie Ljungberg","rating":84,"position":"RW","nation":"Sweden","nationCode":"SE","secondary":["LW"]},
+    {"id":"macmanaman","name":"Steve McManaman","rating":85,"position":"RW","nation":"England","nationCode":"GB","secondary":["CAM","LW"]},
+    {"id":"shevchenko","name":"Andriy Shevchenko","rating":88,"position":"RW","nation":"Ukraine","nationCode":"UA","secondary":[]},
+    {"id":"cole","name":"Joe Cole","rating":86,"position":"RW","nation":"England","nationCode":"GB","secondary":["LW"]},
   ],
   ST: [
     {"id":"ronaldo","name":"Ronaldo","rating":94,"position":"ST","nation":"Brazil","nationCode":"BR"},
@@ -103,7 +147,13 @@ export const ICONS_BY_POSITION = {
     {"id":"butragueno","name":"Butragueño","rating":89,"position":"ST","nation":"Spain","nationCode":"ES","secondary":[]},
     {"id":"cantona","name":"Cantona","rating":89,"position":"ST","nation":"France","nationCode":"FR","secondary":[]},
     {"id":"muller","name":"Müller","rating":92,"position":"ST","nation":"Germany","nationCode":"DE","secondary":[]},
+    {"id":"kluivert","name":"Patrick Kluivert","rating":82,"position":"ST","nation":"Netherlands","nationCode":"NL","secondary":[]},
+    {"id":"raul","name":"Raúl","rating":89,"position":"ST","nation":"Spain","nationCode":"ES","secondary":[]},
+    {"id":"torres","name":"Fernando Torres","rating":88,"position":"ST","nation":"Spain","nationCode":"ES","secondary":[]},
+    {"id":"totti","name":"Francesco Totti","rating":86,"position":"ST","nation":"Italy","nationCode":"IT","secondary":["CAM"]},
+    {"id":"aguero","name":"Sergio Agüero","rating":89,"position":"ST","nation":"Argentina","nationCode":"AR","secondary":[]},
+    {"id":"batistuta","name":"Gabriel Batistuta","rating":89,"position":"ST","nation":"Argentina","nationCode":"AR","secondary":[]},
   ],
-} satisfies Record<Exclude<Position, 'CM'>, IconPlayer[]>;
+};
 
 export const ICONS: IconPlayer[] = Object.values(ICONS_BY_POSITION).flat();

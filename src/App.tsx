@@ -190,7 +190,7 @@ function App() {
   }
   function exportIconDatabase() {
     const groups = (Object.keys(positionLabel) as Position[]).filter((position) => position !== 'CM').map((position) => `  ${position}: [\n${icons.filter((player) => player.position === position).map((player) => `    ${JSON.stringify(player)},`).join('\n')}\n  ],`).join('\n');
-    const text = `export type Position = 'GK' | 'CB' | 'LB' | 'RB' | 'CDM' | 'CM' | 'CAM' | 'LW' | 'RW' | 'ST';\n\nexport type IconPlayer = { id: string; name: string; rating: number; position: Position; nation: string; nationCode: string; secondary?: Position[] };\n\nexport const ICONS_BY_POSITION = {\n${groups}\n};\n\nexport const ICONS: IconPlayer[] = Object.values(ICONS_BY_POSITION).flat();\n`;
+    const text = `export type Position = 'GK' | 'CB' | 'LB' | 'RB' | 'CDM' | 'CM' | 'CAM' | 'LW' | 'RW' | 'ST';\n\nexport type IconPlayer = { id: string; name: string; rating: number; position: Position; nation: string; nationCode: string; secondary?: Position[] };\n\nexport const ICONS_BY_POSITION: Record<Exclude<Position, 'CM'>, IconPlayer[]> = {\n${groups}\n};\n\nexport const ICONS: IconPlayer[] = Object.values(ICONS_BY_POSITION).flat();\n`;
     const link = document.createElement('a'); link.href = URL.createObjectURL(new Blob([text], { type: 'text/plain' })); link.download = 'icons.ts'; link.click(); URL.revokeObjectURL(link.href);
   }
   function exportBackup() {

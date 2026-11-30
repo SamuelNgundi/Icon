@@ -9,6 +9,24 @@ function createTournament(participantCount = 4, formation: Formation = 'wide') {
   return generateTournament(participants, formations, ICONS);
 }
 
+function withSeededRandom<T>(seed: number, run: () => T): T {
+  const originalRandom = Math.random;
+  let state = seed >>> 0;
+  Math.random = () => {
+    state = (state + 0x6d2b79f5) | 0;
+    let value = state;
+    value = Math.imul(value ^ (value >>> 15), value | 1);
+    value ^= value + Math.imul(value ^ (value >>> 7), value | 61);
+    return ((value ^ (value >>> 14)) >>> 0) / 4294967296;
+  };
+
+  try {
+    return run();
+  } finally {
+    Math.random = originalRandom;
+  }
+}
+
 describe('player allocation rules', () => {
   it('assigns every player to an eligible primary or secondary position', () => {
     const tournament = createTournament();
@@ -76,26 +94,32 @@ describe('player allocation rules', () => {
   });
 
   it('uses lower-rated ICONs and keeps squad rating distributions broadly balanced', () => {
-    const participantRatingTotals = [0, 0, 0, 0];
+    const simulationCount = 500;
     let lowerRatedPicks = 0;
-    const simulationCount = 50;
 
-    for (let attempt = 0; attempt < simulationCount; attempt += 1) {
-      const tournament = createTournament();
-      const squadAverages = tournament.squads.map((squad, index) => {
-        const squadTotal = squad.players.reduce((total, player) => {
-          if (player.rating <= 86) lowerRatedPicks += 1;
-          return total + player.rating;
-        }, 0);
-        participantRatingTotals[index] += squadTotal / squad.players.length;
-        return squadTotal / squad.players.length;
-      });
+    withSeededRandom(20260226, () => {
+      for (const participantCount of [4, 5, 6]) {
+        const participantRatingTotals = Array.from({ length: participantCount }, () => 0);
 
-      expect(Math.max(...squadAverages) - Math.min(...squadAverages)).toBeLessThan(12);
-    }
+        for (let attempt = 0; attempt < simulationCount; attempt += 1) {
+          const tournament = createTournament(participantCount);
+          const squadAverages = tournament.squads.map((squad, index) => {
+            const squadTotal = squad.players.reduce((total, player) => {
+              if (player.rating <= 86) lowerRatedPicks += 1;
+              return total + player.rating;
+            }, 0);
+            participantRatingTotals[index] += squadTotal / squad.players.length;
+            return squadTotal / squad.players.length;
+          });
+
+          expect(Math.max(...squadAverages) - Math.min(...squadAverages)).toBeLessThan(12);
+        }
+
+        const averageRatings = participantRatingTotals.map((total) => total / simulationCount);
+        expect(Math.max(...averageRatings) - Math.min(...averageRatings)).toBeLessThan(1);
+      }
+    });
 
     expect(lowerRatedPicks).toBeGreaterThan(20);
-    const averageRatings = participantRatingTotals.map((total) => total / simulationCount);
-    expect(Math.max(...averageRatings) - Math.min(...averageRatings)).toBeLessThan(2);
   });
 });
