@@ -195,7 +195,7 @@ function App() {
   }
   function exportBackup() {
     const backup = createBackup(tournament, history);
-    const filename = `fc26-icon-draft-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    const filename = `fc27-icon-draft-backup-${new Date().toISOString().slice(0, 10)}.json`;
     const url = URL.createObjectURL(new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' }));
     const link = document.createElement('a');
     link.href = url;
@@ -270,7 +270,7 @@ function App() {
   );
 }
 
-function Logo() { return <div className="logo"><span>FC</span><strong>26</strong><i>ICON DRAFT</i></div>; }
+function Logo() { return <div className="logo"><span>FC</span><strong>27</strong><i>ICON DRAFT</i></div>; }
 function Step({ number, icon, title, text }: { number: string; icon: React.ReactNode; title: string; text: string }) { return <div className="step"><span className="step-number">{number}</span><div className="step-icon">{icon}</div><h3>{title}</h3><p>{text}</p></div>; }
 function IconEditorModal({ icon, isEditing, onChange, onSave, onDelete, onClose }: { icon: IconPlayer; isEditing: boolean; onChange: (icon: IconPlayer) => void; onSave: (event: React.FormEvent) => void; onDelete: () => void; onClose: () => void }) {
   const positions = (Object.keys(positionLabel) as Position[]).filter((position) => position !== 'CM');

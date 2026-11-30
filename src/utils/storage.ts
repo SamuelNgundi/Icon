@@ -116,7 +116,7 @@ export function parseBackup(text: string): AppBackup {
   }
 
   if (!isRecord(parsed) || parsed.format !== 'fc26-icon-draft-backup') {
-    throw new Error('This file is not an FC 26 ICON DRAFT backup.');
+    throw new Error('This file is not an FC 27 ICON DRAFT backup.');
   }
   if (parsed.version !== 1) {
     throw new Error(`Unsupported backup version: ${String(parsed.version)}.`);

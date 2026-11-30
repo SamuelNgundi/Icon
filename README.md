@@ -1,4 +1,4 @@
-# FC 26 ICON DRAFT
+# FC 27 ICON DRAFT
 
 An offline tournament companion for drafting legendary football ICONs and building custom squads.
 

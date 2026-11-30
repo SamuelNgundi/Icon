@@ -4,10 +4,10 @@ const markerIds = Array.from({ length: 10 }, (_, index) => index);
 
 function Logo() {
   return (
-    <div className="home-brand">
-      <span className="home-brand-mark"><span>FC</span><strong>26</strong></span>
+    <a className="home-brand" href="/" aria-label="FC 27 ICON DRAFT homepage">
+      <span className="home-brand-mark"><span>FC</span><strong>27</strong></span>
       <span className="home-brand-name">ICON DRAFT</span>
-    </div>
+    </a>
   );
 }
 
@@ -37,9 +37,9 @@ export default function Home({ onStart, onOpenDatabase, onOpenHistory }: { onSta
       <section className="home-stage">
         <div className="home-glass-panel">
           <p className="home-kicker"><Zap size={14} /> THE ULTIMATE OFFLINE DRAFT EXPERIENCE</p>
-          <h1><span>FC 26</span><em>ICON DRAFT</em></h1>
+          <h1><span>FC 27</span><em>ICON DRAFT</em></h1>
           <p className="home-tagline">Build Your Legends.<br /><strong>Rule Your Tournament.</strong></p>
-          <p className="home-description">The only draft companion you need for your FC 26 tournament. Assemble your dream squad from football's greatest legends.</p>
+          <p className="home-description">The only draft companion you need for your FC 27 tournament. Assemble your dream squad from football's greatest legends.</p>
 
           <button type="button" className="home-start-button" onClick={onStart}>
             <span>START NEW TOURNAMENT</span><ChevronRight size={20} />
@@ -51,7 +51,7 @@ export default function Home({ onStart, onOpenDatabase, onOpenHistory }: { onSta
         <div className="home-bottom-info">
           <div className="home-info-brand">
             <span className="home-info-emblem"><Shield size={22} /><i>✦</i></span>
-            <span className="home-info-copy"><strong>FC 26 ICON DRAFT</strong><small>Built for the beautiful game</small></span>
+            <span className="home-info-copy"><strong>FC 27 ICON DRAFT</strong><small>Built for the beautiful game</small></span>
           </div>
           <div className="home-info-facts">
             <span className="home-info-stat"><strong>10</strong><small>ICONS / SQUAD</small></span>

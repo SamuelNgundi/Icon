@@ -1,6 +1,6 @@
 # Player Assignment Algorithm
 
-This document explains how FC 26 ICON DRAFT assigns players to participants.
+This document explains how FC 27 ICON DRAFT assigns players to participants.
 
 The implementation is primarily located in:
 
