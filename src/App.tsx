@@ -27,7 +27,7 @@ const positionLabel: Record<Position, string> = { GK: 'Goalkeeper', CB: 'Centre 
 function App() {
   const [tournament, setTournament] = useState<Tournament | null>(null);
   const [participantCount, setParticipantCount] = useState(4);
-  const [formations, setFormations] = useState<Formation[]>(['wide', 'wide', 'wide', 'wide']);
+  const [formations, setFormations] = useState<Formation[]>(['double-striker', 'double-striker', 'double-striker', 'double-striker']);
   const [names, setNames] = useState<string[]>(['', '', '', '']);
   const [activeParticipant, setActiveParticipant] = useState(0);
   const [revealIndex, setRevealIndex] = useState(0);
@@ -104,8 +104,8 @@ function App() {
   }, [history]);
 
   const activeSquad = tournament?.squads[activeParticipant];
-  function startSetup() { setNames(Array.from({ length: participantCount }, () => '')); setFormations(Array.from({ length: participantCount }, () => 'wide')); navigateToScreen('setup'); }
-  function updateCount(count: number) { setParticipantCount(count); setNames((current) => Array.from({ length: count }, (_, index) => current[index] ?? '')); setFormations((current) => Array.from({ length: count }, (_, index) => current[index] ?? 'wide')); }
+  function startSetup() { setNames(Array.from({ length: participantCount }, () => '')); setFormations(Array.from({ length: participantCount }, () => 'double-striker')); navigateToScreen('setup'); }
+  function updateCount(count: number) { setParticipantCount(count); setNames((current) => Array.from({ length: count }, (_, index) => current[index] ?? '')); setFormations((current) => Array.from({ length: count }, (_, index) => current[index] ?? 'double-striker')); }
   function generate() {
     if (names.some((name) => !name.trim())) return;
     try {

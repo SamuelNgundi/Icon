@@ -5,7 +5,15 @@ import PlayerCard from './PlayerCard';
 const positionLabel: Record<Position, string> = { GK: 'Goalkeeper', CB: 'Centre Back', LB: 'Left Back', RB: 'Right Back', CDM: 'Defensive Mid', CM: 'Centre Mid', CAM: 'Attacking Mid', LW: 'Left Wing', RW: 'Right Wing', ST: 'Striker' };
 
 export default function Pitch({ players, formation, onSelect }: { players: IconPlayer[]; formation: Formation; onSelect: (player: IconPlayer) => void }) {
-  const rows: { position: Position; column: number; centered?: boolean }[][] = formation === 'double-striker'
+  const rows: { position: Position; column: number; centered?: boolean }[][] = formation === 'double-pivot'
+    ? [
+      [{ position: 'ST', column: 2 }, { position: 'ST', column: 3 }],
+      [{ position: 'CAM', column: 2, centered: true }],
+      [{ position: 'CDM', column: 2 }, { position: 'CDM', column: 3 }],
+      [{ position: 'LB', column: 1 }, { position: 'CB', column: 2 }, { position: 'CB', column: 3 }, { position: 'RB', column: 4 }],
+      [{ position: 'GK', column: 2, centered: true }],
+    ]
+    : formation === 'double-striker'
     ? [
       [{ position: 'ST', column: 2 }, { position: 'ST', column: 3 }],
       [{ position: 'LW', column: 1 }, { position: 'CAM', column: 2, centered: true }, { position: 'RW', column: 4 }],

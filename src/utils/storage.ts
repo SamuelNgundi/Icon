@@ -3,7 +3,7 @@ import type { Assignment, Formation, Squad, Tournament, TournamentRecord } from 
 
 const STORAGE_VERSION = 1;
 const POSITIONS: Position[] = ['GK', 'CB', 'LB', 'RB', 'CDM', 'CM', 'CAM', 'LW', 'RW', 'ST'];
-const FORMATIONS: Formation[] = ['wide', 'double-striker'];
+const FORMATIONS: Formation[] = ['wide', 'double-striker', 'double-pivot'];
 
 export type AppBackup = {
   format: 'fc26-icon-draft-backup';

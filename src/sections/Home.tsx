@@ -50,7 +50,7 @@ export default function Home({ onStart, onOpenDatabase, onOpenHistory }: { onSta
       <aside className="home-bottom-panel">
         <div className="home-bottom-info">
           <div className="home-info-brand">
-            <span className="home-info-emblem"><Shield size={22} /><i>✦</i></span>
+            <span className="home-info-emblem"><img src="/icon.webp" alt="" /></span>
             <span className="home-info-copy"><strong>FC 27 ICON DRAFT</strong><small>Built for the beautiful game</small></span>
           </div>
           <div className="home-info-facts">

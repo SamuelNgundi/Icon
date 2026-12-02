@@ -9,6 +9,7 @@ An offline tournament companion for drafting legendary football ICONs and buildi
 - Independent formation selection for every participant:
   - **4-1-3-1**: two wingers and one striker
   - **4-1-2-2**: one winger and two strikers
+  - **4-2-1-2**: two defensive midfielders and two strikers
 - One-by-one or reveal-all draft experience
 - Tactical pitch view and card collection view
 - Player detail modal with nationality and position

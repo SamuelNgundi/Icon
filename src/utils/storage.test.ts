@@ -83,6 +83,14 @@ describe('versioned application storage', () => {
     });
   });
 
+  it('accepts and persists tournaments using the 4-2-1-2 formation', () => {
+    const doublePivotTournament: Tournament = { ...tournament, formations: ['double-pivot'] };
+    expect(isTournament(doublePivotTournament)).toBe(true);
+
+    const backup = createBackup(doublePivotTournament, history);
+    expect(parseBackup(JSON.stringify(backup))?.tournament).toEqual(doublePivotTournament);
+  });
+
   it('rejects unknown storage versions and malformed saved data', () => {
     const { values } = installMemoryStorage();
     values.set('history', JSON.stringify({ version: 2, data: history }));

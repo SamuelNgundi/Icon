@@ -106,7 +106,7 @@ assigning an invalid or duplicate player.
 
 ## Step 5: Create the Position Plan
 
-The application supports two formations.
+The application supports three formations.
 
 ### 4-1-3-1
 
@@ -157,6 +157,26 @@ ST
 The application randomly chooses either `LW` or `RW`. It does not assign both winger positions in this formation.
 
 The `CAM` remains a separate central position.
+
+### 4-2-1-2
+
+The position plan contains:
+
+```text
+GK
+CB
+CB
+LB
+RB
+CDM
+CDM
+CAM
+ST
+ST
+```
+
+This formation uses two defensive midfielders and two strikers, with no winger
+or centre-midfielder slots. It gives the participant ten players.
 
 ## Step 6: Find Eligible Candidates
 

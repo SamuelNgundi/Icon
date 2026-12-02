@@ -4,6 +4,7 @@ import type { Position } from '../data/icons';
 export const POSITION_PLANS: Record<Formation, Position[]> = {
   wide: ['GK', 'CB', 'CB', 'LB', 'RB', 'CDM', 'CAM', 'LW', 'RW', 'ST'],
   'double-striker': ['GK', 'CB', 'CB', 'LB', 'RB', 'CDM', 'CAM', 'LW', 'ST', 'ST'],
+  'double-pivot': ['GK', 'CB', 'CB', 'LB', 'RB', 'CDM', 'CDM', 'CAM', 'ST', 'ST'],
 };
 
 export function getPositionPlan(formation: Formation): Position[] {

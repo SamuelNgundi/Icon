@@ -44,6 +44,29 @@ describe('player allocation rules', () => {
     }
   });
 
+  it('builds unique, position-eligible squads in the 4-2-1-2 formation', () => {
+    withSeededRandom(4212, () => {
+      const tournament = createTournament(6, 'double-pivot');
+      const assignedIds = tournament.squads.flatMap((squad) => squad.players.map((player) => player.id));
+
+      expect(new Set(assignedIds).size).toBe(assignedIds.length);
+      for (const squad of tournament.squads) {
+        expect(squad.players).toHaveLength(10);
+        expect(squad.players.reduce<Record<string, number>>((counts, player) => {
+          counts[player.position] = (counts[player.position] ?? 0) + 1;
+          return counts;
+        }, {})).toEqual({ GK: 1, CB: 2, LB: 1, RB: 1, CDM: 2, CAM: 1, ST: 2 });
+        for (const assignedPlayer of squad.players) {
+          const databasePlayer = ICONS.find((player) => player.id === assignedPlayer.id);
+          expect(
+            databasePlayer?.position === assignedPlayer.position ||
+              databasePlayer?.secondary?.includes(assignedPlayer.position),
+          ).toBe(true);
+        }
+      }
+    });
+  });
+
   it('prevents duplicate ICON IDs within and across squads', () => {
     const tournament = createTournament(6);
     const assignedIds = tournament.squads.flatMap((squad) => squad.players.map((player) => player.id));
