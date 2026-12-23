@@ -17,6 +17,7 @@ import { useImagePreloader } from './hooks/useImagePreloader';
 import { useAppNavigation } from './hooks/useAppNavigation';
 import { centerRevealCard } from './utils/revealScroll';
 import { useProgressiveReveal } from './hooks/useProgressiveReveal';
+import { getPlayerCardImageUrl } from './utils/imageAssets';
 
 const STORAGE_KEY = 'fc26-icon-draft-tournament';
 const HISTORY_KEY = 'fc26-icon-draft-history';
@@ -243,7 +244,32 @@ function App() {
   if (screen === 'database') return (
     <main className="app-shell database-screen"><div className="noise" /><nav className="top-nav"><button className="back-button" onClick={() => navigateToScreen('home')}><ArrowLeft size={17} /> BACK</button><Logo /><span className="nav-status">ICON DATABASE / ADMIN</span></nav>
       <section className="database-content">{databaseError && <div className="allocation-error" role="alert">{databaseError}</div>}<header className="database-heading"><div><span className="eyebrow"><Shield size={14} /> ICON DATABASE</span><h2>THE <em>LEGENDS</em> ARCHIVE</h2><p>{icons.length} available ICONs. <span className="database-save-status"><span className="status-dot" /> SESSION EDITS / EXPORT TO KEEP</span></p></div><div className="database-actions"><button className="secondary-button" onClick={exportIconDatabase}><Download size={16} /> EXPORT icons.ts</button><button className="primary-button" onClick={() => { setDatabaseError(''); openIconEditor(); }}><PlusCircleIcon size={16} /> ADD NEW ICON</button></div></header>
-        <div className="icon-groups">{(Object.keys(positionLabel) as Position[]).filter((position) => position !== 'CM').map((position) => <section className="icon-group" key={position}><div className="icon-group-heading"><h3>{position} <span>{positionLabel[position]}</span></h3><small>{icons.filter((player) => player.position === position).length} ICONS</small></div><div className="icon-admin-grid">{icons.filter((player) => player.position === position).map((player) => <article className="icon-admin-card" key={player.id}><div><strong>{player.name}</strong><span>{player.nation} <Flag code={player.nationCode} /></span><small>SECONDARY: {player.secondary?.join(', ') || 'NONE'}</small></div><div className="icon-admin-actions"><button onClick={() => openIconEditor(player)} title={`Edit ${player.name}`}><LayoutGrid size={15} /> EDIT</button><button className="delete-icon-button" onClick={() => setConfirmation({ type: 'delete', player })} title={`Delete ${player.name}`}><X size={15} /> DELETE</button></div></article>)}</div></section>)}</div>
+        <div className="icon-groups">
+          {(Object.keys(positionLabel) as Position[]).filter((position) => position !== 'CM').map((position) => (
+            <section className="icon-group" key={position}>
+              <div className="icon-group-heading">
+                <h3>{position} <span>{positionLabel[position]}</span></h3>
+                <small>{icons.filter((player) => player.position === position).length} ICONS</small>
+              </div>
+              <div className="icon-admin-grid">
+                {icons.filter((player) => player.position === position).map((player) => (
+                  <article className="icon-admin-card" key={player.id}>
+                    <IconDatabaseThumbnail player={player} />
+                    <div className="icon-admin-details">
+                      <strong>{player.name}</strong>
+                      <span>{player.nation} <Flag code={player.nationCode} /></span>
+                      <small>SECONDARY: {player.secondary?.join(', ') || 'NONE'}</small>
+                    </div>
+                    <div className="icon-admin-actions">
+                      <button onClick={() => openIconEditor(player)} title={`Edit ${player.name}`}><LayoutGrid size={15} /> EDIT</button>
+                      <button className="delete-icon-button" onClick={() => setConfirmation({ type: 'delete', player })} title={`Delete ${player.name}`}><X size={15} /> DELETE</button>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
       </section>{iconEditorOpen ? <IconEditorModal icon={iconForm} isEditing={Boolean(editingIcon)} onChange={setIconForm} onSave={saveIcon} onDelete={deleteIcon} onClose={() => { setIconEditorOpen(false); setEditingIcon(null); }} /> : null}{confirmation && <ConfirmationModal confirmation={confirmation} participantName={confirmation.type === 'redraw' ? tournament?.participants[confirmation.index] : undefined} onConfirm={confirmAction} onClose={() => setConfirmation(null)} />}
     </main>
   );
@@ -272,6 +298,17 @@ function App() {
 
 function Logo() { return <div className="logo"><span>FC</span><strong>27</strong><i>ICON DRAFT</i></div>; }
 function Step({ number, icon, title, text }: { number: string; icon: React.ReactNode; title: string; text: string }) { return <div className="step"><span className="step-number">{number}</span><div className="step-icon">{icon}</div><h3>{title}</h3><p>{text}</p></div>; }
+function IconDatabaseThumbnail({ player }: { player: IconPlayer }) {
+  const [imageFailed, setImageFailed] = useState(false);
+
+  return (
+    <div className="icon-admin-thumbnail">
+      {imageFailed
+        ? <span className="icon-admin-thumbnail-fallback" aria-label={`${player.name} image unavailable`}>{player.position}</span>
+        : <img src={getPlayerCardImageUrl(player.id)} alt={`${player.name} ICON card`} loading="lazy" decoding="async" onError={() => setImageFailed(true)} />}
+    </div>
+  );
+}
 function IconEditorModal({ icon, isEditing, onChange, onSave, onDelete, onClose }: { icon: IconPlayer; isEditing: boolean; onChange: (icon: IconPlayer) => void; onSave: (event: React.FormEvent) => void; onDelete: () => void; onClose: () => void }) {
   const positions = (Object.keys(positionLabel) as Position[]).filter((position) => position !== 'CM');
   return <div className="modal-backdrop" onClick={onClose}><form className="icon-editor-modal" onSubmit={onSave} onClick={(event) => event.stopPropagation()}><button type="button" className="modal-close" onClick={onClose}><X size={18} /></button><span className="eyebrow"><Shield size={14} /> {isEditing ? 'EDIT ICON' : 'ADD ICON'}</span><h2>{isEditing ? 'UPDATE' : 'NEW'} <em>LEGEND</em></h2><div className="icon-form-grid"><label>PLAYER NAME<input required value={icon.name} onChange={(event) => onChange({ ...icon, name: event.target.value })} /></label><label>DATABASE ID<input required disabled={isEditing} value={icon.id} onChange={(event) => onChange({ ...icon, id: event.target.value })} /></label><label>POSITION<select value={icon.position} onChange={(event) => onChange({ ...icon, position: event.target.value as Position })}>{positions.map((position) => <option key={position} value={position}>{position} — {positionLabel[position]}</option>)}</select></label><label>RATING<input type="number" min="0" max="99" value={icon.rating} onChange={(event) => onChange({ ...icon, rating: Number(event.target.value) })} /></label><label>NATION<input required value={icon.nation} onChange={(event) => onChange({ ...icon, nation: event.target.value })} /></label><label>FLAG CODE<input required maxLength={2} value={icon.nationCode} onChange={(event) => onChange({ ...icon, nationCode: event.target.value.toUpperCase() })} /></label></div><label className="secondary-position-field">SECONDARY POSITIONS<select multiple value={icon.secondary ?? []} onChange={(event) => onChange({ ...icon, secondary: Array.from(event.target.selectedOptions, (option) => option.value as Position) })}>{positions.filter((position) => position !== icon.position).map((position) => <option key={position} value={position}>{position}</option>)}</select><small>Hold Ctrl/Cmd to select multiple positions.</small></label><div className="confirmation-actions"><button type="button" className="modal-cancel" onClick={onClose}>CANCEL</button>{isEditing && <button type="button" className="modal-cancel delete-icon-button" onClick={onDelete}>DELETE</button>}<button type="submit" className="modal-confirm">SAVE ICON</button></div></form></div>;

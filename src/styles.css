@@ -87,6 +87,7 @@
 @media(max-height:700px) and (max-width:760px){.home-nav{min-height:59px;padding-top:calc(9px + env(safe-area-inset-top))}.home-stage{padding-top:4px;padding-bottom:11px; margin-inline: auto;}.home-glass-panel{padding-top:15px;padding-bottom:12px}.home-glass-panel h1{margin-top:10px;margin-bottom:8px}.home-description{margin-top:7px}.home-playbook-heading{margin-top:10px}.home-step{padding-top:6px;padding-bottom:6px}.home-bottom-panel{padding-top:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom))}.home-start-button{min-height:45px;margin-top:8px}}
 @media(max-width:760px){.home-utility{width:auto;height:auto;min-height:32px;padding:0 9px;gap:5px;font-size:7px;letter-spacing:.02em;white-space:nowrap}.home-utility span{display:inline}.home-utility svg{width:13px;height:13px;flex:none}}
 @media(max-width:390px){.home-utilities{gap:4px}.home-utility{padding:0 7px;gap:4px;font-size:6px;letter-spacing:0}.home-utility svg{width:12px;height:12px}}
+
 .dashboard-screen .nav-actions .text-button{position:relative;isolation:isolate;min-height:34px;padding:8px 12px;overflow:hidden;border:1px solid rgba(255,255,255,.3);border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.06) 24%,rgba(20,27,32,.88) 58%,rgba(7,11,15,.96));box-shadow:0 2px 5px rgba(0,0,0,.62),0 0 0 1px rgba(0,0,0,.78),0 0 0 3px rgba(255,255,255,.045),inset 0 1px 1px rgba(255,255,255,.42),inset 0 -2px 4px rgba(0,0,0,.88);color:var(--lime);font-family:'DM Mono';font-size:9px;letter-spacing:.07em;text-shadow:0 1px 0 rgba(255,255,255,.35),0 -1px 1px rgba(0,0,0,.95);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease,background .18s ease}
 .dashboard-screen .nav-actions .text-button:before{content:'';position:absolute;inset:1px 4px 52%;z-index:-1;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.035));pointer-events:none}
 .dashboard-screen .nav-actions .text-button:hover{transform:translateY(-1px);border-color:rgba(200,243,74,.68);color:var(--lime);box-shadow:0 3px 8px rgba(0,0,0,.7),0 0 0 1px rgba(0,0,0,.82),0 0 0 3px rgba(255,255,255,.055),inset 0 1px 1px rgba(255,255,255,.5),inset 0 -2px 4px rgba(0,0,0,.9),0 0 14px rgba(200,243,74,.12)}
@@ -164,3 +165,11 @@
 .player-card--elite:after{content:'';position:absolute;inset:0;z-index:2;clip-path:polygon(20% 0,80% 0,100% 100%,0 100%);background:linear-gradient(112deg,transparent 38%,rgba(255,255,255,.02) 44%,rgba(225,248,255,.2) 49%,rgba(255,255,255,.06) 53%,transparent 60%);background-size:230% 230%;background-position:140% 140%;animation:elite-light-sweep 3.6s linear infinite;pointer-events:none}
 @keyframes elite-card-shimmer{0%{transform:rotate(0deg) scale(.98);opacity:.15}50%{transform:rotate(180deg) scale(1.06);opacity:.6}100%{transform:rotate(360deg) scale(.98);opacity:.15}}
 @keyframes elite-light-sweep{0%{background-position:140% 140%;opacity:0}12%{opacity:.55}88%{background-position:-40% -40%;opacity:.55}100%{background-position:-40% -40%;opacity:0}}
+
+.icon-admin-card{display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;justify-content:initial;gap:12px}
+.icon-admin-thumbnail{width:64px;height:94px;display:grid;place-items:center;overflow:hidden;border:1px solid rgba(255,255,255,.12);border-radius:4px;background:#080d10}
+.icon-admin-thumbnail img{display:block;width:100%;height:100%;object-fit:contain}
+.icon-admin-card .icon-admin-thumbnail-fallback{display:grid;place-items:center;width:100%;height:100%;color:var(--lime);font:700 11px 'DM Mono';background:linear-gradient(145deg,#17211d,#080d10)}
+.icon-admin-details{min-width:0}
+.icon-admin-details strong{overflow-wrap:anywhere}
+@media(max-width:700px){.icon-admin-card{grid-template-columns:52px minmax(0,1fr);align-items:center}.icon-admin-thumbnail{width:52px;height:77px}.icon-admin-details{grid-column:2}.icon-admin-actions{grid-column:2;width:auto}}
